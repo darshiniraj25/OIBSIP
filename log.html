@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+  body{
+    background-image: url("WhatsApp Image 2026-12-08 at 12.35.05 PM.jpeg");
+    width:100px;
+    height:100px;
+    align-content: center;
+    
+  }
+     form{
+        background-color: rgb(179, 9, 9);
+        width:40vw;
+        height:80vh;
+        position: absolute;
+        top:10vh;
+        left:30vw;
+        border-radius: 30px;
+     }
+     .title{
+        position: absolute;
+        left:13vw;
+      color:rgb(228, 214, 214);
+      font-family:cursive;
+     }
+     .content{
+        position: absolute;
+        top:20vh;
+        left:10vw;
+        font-size: 20px;
+        font-family: cursive;
+     }
+     #submit{
+        margin: 20px;
+        width:15vw;
+        height: 8vh;
+        font-size: 20px;
+        font-family: cursive;
+        background-color: white;
+        color: black;
+        border-radius: 10px;
+     }
+     span{
+        color:rgb(99, 3, 3);
+        font-size: 12px;
+     }
+     #uname{
+        width: 250px;
+        padding: 10px;
+        outline: none;
+        border:none;
+        border-bottom:1px solid white;
+        background-color: transparent;
+        color:black;
+        font-size: 15px;
+       
+     }
+     #pass{
+        width: 250px;
+        padding: 10px;
+        outline: none;
+        border:none;
+        border-bottom:1px solid white;
+        background-color: transparent;
+        color:black;
+        font-size: 15px; 
+     }
+     #submit:hover{
+        background-color:rgb(216, 94, 94);
+        color: white;
+     }
+</style>
+<body>
+    <form onsubmit="return submit_fun()">
+      <div class="title" id="title" >
+        <h1> CHAKRINI</h1>
+      </div>
+
+      <div class="content"  id="content">
+        <label >NAME</label>
+        <br>
+        <input type="text" id="uname">
+         <br><span id="msg1"></span> <br>
+        <label id="content">PASSWORD</label>
+        <br> 
+        <input id="pass" type="password">
+        <br><span id="msg2"></span><br>
+        <input type="submit" id="submit" value="login"><br>
+      </div> 
+    </form>
+</body>
+<script>
+    function submit_fun(){
+      let uname=document.getElementById("uname").value;
+     let pass=document.getElementById("pass").value;
+     let valid=true;
+
+          if(uname=="" && pass==""){
+
+            document.getElementById("msg1").innerHTML="please enter the name";
+            return false
+            document.getElementById("msg2").innerHTML="please enter the password";
+            return false
+          }
+          else if(uname=="")
+          {
+            document.getElementById("msg1").innerHTML="please enter the name";
+            return false
+          }
+          else if(pass==""){
+             document.getElementById("msg2").innerHTML="please enter the password";
+            return false
+          }
+          else{
+            document.getElementById("msg1").innerHTML="";
+           
+            document.getElementById("msg2").innerHTML="";
+            
+          }
+          alert("your form submited successfully")
+
+          if(valid==true){
+            window.location.href="index.html";
+            return false;
+          }
+          return false
+
+    }
+</script>
+</html>
